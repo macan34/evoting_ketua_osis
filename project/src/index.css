@@ -1,0 +1,293 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  min-width: 320px;
+  background: #f4f7fb;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(59, 130, 246, 0.07), transparent 25rem),
+    radial-gradient(circle at 92% 100%, rgba(16, 185, 129, 0.06), transparent 28rem),
+    #f4f7fb;
+}
+
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+
+button:focus-visible, input:focus-visible, textarea:focus-visible, audio:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.2);
+  outline-offset: 2px;
+}
+
+/* Existing utility classes use slate surfaces; map those to the shared light palette. */
+.bg-slate-950 { background-color: #f4f7fb !important; }
+.bg-slate-900, .bg-slate-900\/80, .bg-slate-900\/95 { background-color: #ffffff !important; }
+.bg-slate-800, .bg-slate-800\/80 { background-color: #ffffff !important; }
+.bg-slate-700, .bg-slate-700\/60, .bg-slate-700\/30 { background-color: #eef3f9 !important; }
+.border-slate-800, .border-slate-700, .border-slate-700\/70, .border-slate-700\/60, .border-slate-600 { border-color: #dde5ef !important; }
+.text-slate-100 { color: #172033 !important; }
+.text-slate-200 { color: #334155 !important; }
+.text-slate-300 { color: #475569 !important; }
+.text-slate-400 { color: #64748b !important; }
+.text-slate-500 { color: #64748b !important; }
+.text-emerald-400 { color: #047857 !important; }
+.text-blue-400 { color: #1d4ed8 !important; }
+.text-amber-400 { color: #b45309 !important; }
+.text-red-400 { color: #b91c1c !important; }
+.text-sky-400 { color: #0369a1 !important; }
+.placeholder-slate-500::placeholder { color: #94a3b8 !important; }
+.ring-slate-700, .ring-slate-600 { --tw-ring-color: #dde5ef !important; }
+.shadow-black\/20, .shadow-black\/30, .shadow-blue-950\/40, .shadow-blue-950\/50, .shadow-emerald-950\/40 {
+  --tw-shadow-color: rgba(71, 85, 105, 0.14) !important;
+}
+
+.panel-card {
+  border: 1px solid #e3eaf3;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 26px rgba(30, 50, 80, 0.045);
+}
+
+.dashboard-hero {
+  position: relative;
+  background: linear-gradient(115deg, #1d4ed8 0%, #2563eb 52%, #0f9f88 120%);
+  box-shadow: 0 18px 34px rgba(37, 99, 235, 0.15);
+}
+
+.dashboard-hero::after {
+  position: absolute;
+  right: -3rem;
+  top: -8rem;
+  width: 23rem;
+  height: 23rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5rem rgba(255, 255, 255, 0.035), 0 0 0 5rem rgba(255, 255, 255, 0.025);
+  content: "";
+  pointer-events: none;
+}
+
+.action-primary {
+  background: linear-gradient(120deg, #2563eb, #1d4ed8);
+  box-shadow: 0 5px 13px rgba(37, 99, 235, 0.16);
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.action-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+  filter: brightness(1.04);
+}
+
+.action-secondary {
+  border: 1px solid #dfe7f1;
+  background: #fff;
+  color: #475569;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+.action-secondary:hover { border-color: #bfdbfe; background: #eff6ff; color: #1d4ed8; }
+
+.action-danger {
+  border: 1px solid #fee2e2;
+  background: #fff;
+  color: #b91c1c;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+.action-danger:hover { border-color: #fecaca; background: #fef2f2; }
+
+.field-label {
+  display: block;
+  color: #475569;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field-input {
+  display: block;
+  width: 100%;
+  margin-top: 0.375rem;
+  border: 1px solid #dbe4ef;
+  border-radius: 0.75rem;
+  background: #fff;
+  padding: 0.625rem 0.75rem;
+  color: #172033;
+  font-size: 0.875rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field-input::placeholder { color: #94a3b8; }
+.field-input:hover { border-color: #bfccdc; }
+.field-input:focus { border-color: #60a5fa; outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12); }
+
+.voter-login-page {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(37, 99, 235, 0.12), transparent 25rem),
+    radial-gradient(circle at 92% 88%, rgba(16, 185, 129, 0.1), transparent 26rem),
+    #f5f8fc;
+}
+
+.voter-login-hero {
+  position: relative;
+  display: flex;
+  min-height: 34rem;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 2rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  color: #fff;
+  background: linear-gradient(145deg, #123f9a 0%, #2563eb 56%, #087f75 130%);
+  box-shadow: 0 24px 60px rgba(30, 64, 175, 0.2);
+}
+
+.voter-login-hero::before,
+.voter-login-hero::after,
+.voter-booth-hero::after {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.voter-login-hero::before {
+  right: -9rem;
+  top: -11rem;
+  width: 30rem;
+  height: 30rem;
+  box-shadow: 0 0 0 2.5rem rgba(255, 255, 255, 0.035), 0 0 0 5rem rgba(255, 255, 255, 0.025);
+}
+
+.voter-login-hero::after {
+  right: 3rem;
+  bottom: -14rem;
+  width: 23rem;
+  height: 23rem;
+  background: rgba(45, 212, 191, 0.13);
+  filter: blur(2px);
+}
+
+.voter-login-highlight { color: #b9f3e8; }
+
+.voter-preview-card {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.11);
+  padding: 1rem 1.125rem;
+  backdrop-filter: blur(12px);
+}
+
+.voter-booth-hero {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(115deg, #123f9a 0%, #2563eb 54%, #078b7b 125%);
+  box-shadow: 0 20px 46px rgba(37, 99, 235, 0.16);
+}
+
+.voter-booth-hero::after {
+  z-index: -1;
+  right: -6rem;
+  top: -12rem;
+  width: 31rem;
+  height: 31rem;
+  box-shadow: 0 0 0 2.5rem rgba(255, 255, 255, 0.035), 0 0 0 5rem rgba(255, 255, 255, 0.025);
+}
+
+.voter-hero-highlight { color: #b9f3e8; }
+
+.voter-identity-card {
+  display: flex;
+  min-width: min(100%, 17rem);
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0.75rem;
+  backdrop-filter: blur(12px);
+}
+
+.voter-page-shell {
+  background:
+    radial-gradient(circle at 4% 0%, rgba(37, 99, 235, 0.07), transparent 22rem),
+    radial-gradient(circle at 100% 44%, rgba(16, 185, 129, 0.06), transparent 26rem),
+    #f4f7fb;
+}
+
+.poster-card { box-shadow: 0 10px 32px rgba(30, 50, 80, 0.07); }
+.poster-cover img { will-change: transform; }
+.poster-cover-placeholder {
+  background:
+    radial-gradient(circle at 75% 25%, rgba(20, 184, 166, 0.12), transparent 8rem),
+    linear-gradient(145deg, #eaf2ff, #f8fbff 52%, #e9faf5);
+}
+.poster-detail-action {
+  border-top: 1px solid #edf2f8;
+  background: #fff;
+}
+
+.voter-action-bar {
+  border: 1px solid rgba(220, 230, 242, 0.9);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 36px rgba(30, 50, 80, 0.14);
+  backdrop-filter: blur(14px);
+}
+
+.voter-success-page {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.11), transparent 24rem),
+    #f4f7fb;
+}
+
+.voter-success-banner {
+  background:
+    radial-gradient(circle at 85% 4%, rgba(255, 255, 255, 0.16), transparent 13rem),
+    linear-gradient(135deg, #047857, #059669 58%, #0f9f88);
+}
+
+input, textarea { transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease; }
+input:hover, textarea:hover { border-color: #b9c7d8; }
+
+code, pre {
+  border: 1px solid #dde5ef;
+  background: #eef3f9 !important;
+}
+
+@keyframes soft-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+main > div { animation: soft-enter 320ms ease-out; }
+
+@media (max-width: 639px) {
+  .voter-login-hero { min-height: 0; border-radius: 1.5rem; }
+  .voter-identity-card { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
